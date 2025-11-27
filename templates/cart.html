@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>Корзина {{ username }}</title>
+</head>
+<body>
+    <h1>Корзина пользователя {{ username }}</h1>
+    <ul>
+        {% for item in cart_items %}
+            <li>
+                {{ item.title }} — {{ item.author }} ({{ item.quantity }} шт.)
+                <form method="post" action="/cart/remove" style="display:inline;">
+                    <input type="hidden" name="book_id" value="{{ item.id }}">
+                    <button type="submit">Удалить из корзины</button>
+                </form>
+            </li>
+        {% else %}
+            <li>Корзина пуста</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

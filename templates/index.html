@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Магазин книг</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f9f9f9;
+    }
+    h1 {
+      color: #333;
+    }
+    .book-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .book {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 15px;
+      width: 200px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .book img {
+      max-width: 100%;
+      height: auto;
+      margin-bottom: 10px;
+    }
+    .book a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .book a:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+      {% if email %}
+      <a href="/logout"> <button>logout</button></a>
+      {% else %}
+      <a href="login"><button>login</button></a>
+      {% endif %}
+
+  <h1>Каталог книг</h1>
+  <div class="book-list">
+     {% for book in books %}
+      <div class="book">
+            <img src="../static/{{book.image}}" alt="Книга 1">
+            <h3>{{ book.title }}</h3>
+            <p>Автор: {{ book.author }} </p>
+            <p>Цена: {{ book.price }}</p>
+
+
+          <form method="post" action="/cart/add">
+    <input type="hidden" name="book_id" value="{{ book.id }}">
+    <button type="submit">Добавить в корзину</button>
+</form>
+
+      </div>
+      {% else %}
+            <li>Книги отсутствуют</li>
+      {% endfor %}
+
+
+  </div>
+</body>
+</html>
